@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "Softing_AdressBuch_Khusainov/1.0.0": {
+        "runtime": {
+          "Softing_AdressBuch_Khusainov.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Softing_AdressBuch_Khusainov/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
