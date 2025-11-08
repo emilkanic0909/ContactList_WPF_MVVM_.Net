@@ -24,6 +24,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Row="0">
+            <TextBox Text="{Binding SearchText, Mode=TwoWay}"/>
             <Button Content="Удалить выбранный"
             Command="{Binding DeleteCommand}"
             />
@@ -34,7 +35,7 @@
 
         <ListView Grid.Row="1"
                   Grid.Column="0"
-            ItemsSource="{Binding Contacts}"
+            ItemsSource="{Binding ContactsView}"
                   SelectedItem="{Binding SelectedContact, Mode=TwoWay}">
             <ListView.View>
                 <GridView>

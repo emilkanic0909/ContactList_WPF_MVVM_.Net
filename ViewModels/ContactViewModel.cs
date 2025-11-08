@@ -13,10 +13,10 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 
         private readonly Contact _contact;
 
-
         public string Name { 
             get => _contact.Name;    
-            set {  _contact.Name = value;
+            set {  
+                _contact.Name = value;
                 OnPropertyChanged();
             } 
         }

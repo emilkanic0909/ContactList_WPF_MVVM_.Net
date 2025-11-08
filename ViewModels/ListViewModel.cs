@@ -14,22 +14,50 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 {
     internal class ListViewModel : BaseViewModel, INotifyCollectionChanged
     {
-
+        private ContactViewModel? _selectedContact;
+        private string _searchText;
         public DelegateCommand DeleteCommand { get; }
         public DelegateCommand CreateCommand { get; }
 
-        public ContactViewModel? SelectedContact { get; set; }
+        public ContactViewModel? SelectedContact
+        {
+            get => _selectedContact;
+            set
+            {
+                SetProperty(ref _selectedContact, value);
+            }
+        }
+
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                SetProperty(ref _searchText, value);
+                ContactsView.Refresh();
+            }
+        }
         public ObservableCollection<ContactViewModel> Contacts { get; set; } = new ObservableCollection<ContactViewModel>()
         {
         new ContactViewModel(new Contact("ABC", "CDE")), 
         new ContactViewModel (new Contact("Emil", "KH"))
         };
         public event NotifyCollectionChangedEventHandler? CollectionChanged;
-        public CollectionViewSource ContactsView { get; }
+        public ICollectionView ContactsView { get; }
         public ListViewModel() {
             DeleteCommand = new DelegateCommand(deletion,CanDelete);
             CreateCommand = new DelegateCommand(creation, CanAdd);
-           
+            ContactsView = CollectionViewSource.GetDefaultView(Contacts);
+            ContactsView.Filter = Filter;
+        }
+
+        private bool Filter(object obj)
+        {
+            if (obj is not ContactViewModel contact) return false;
+            if (String.IsNullOrEmpty(SearchText)) return true;
+
+            return contact.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) 
+                || contact.FamilyName.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
         }
 
         private void deletion(object? parameter)

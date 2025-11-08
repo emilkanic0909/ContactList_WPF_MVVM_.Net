@@ -8,25 +8,18 @@ namespace Softing_AdressBuch_Khusainov.Models
 {
     internal class Contact
     {
-        private string _name;
-        private string _familyName;
+        public string Name { get; set; }
+        public string FamilyName { get; set; }
 
-        public string Name {
-            get => _name; 
-            set => _name = value; 
+        public Contact()
+        {
+            Name = string.Empty;
+            FamilyName = string.Empty;
         }
-        public string FamilyName { get => _familyName; 
-            set => _familyName = value; }
-
-        public Contact() {
-            _name = string.Empty;
-            _familyName = string.Empty;
-        }
-
         public Contact(string name, string familyName)
         {
-            this._name = name;
-            this._familyName = familyName;
+            Name = name;
+            FamilyName = familyName;
         }
 
     }
