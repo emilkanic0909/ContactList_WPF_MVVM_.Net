@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Softing_AdressBuch_Khusainov.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,7 +10,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Softing_AdressBuch_Khusainov
+namespace Softing_AdressBuch_Khusainov.Views
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml
