@@ -21,5 +21,11 @@ namespace Softing_AdressBuch_Khusainov.Views
         {
             InitializeComponent();
         }
+
+        private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.OriginalSource is not TextBox)
+                Keyboard.ClearFocus();
+        }
     }
 }

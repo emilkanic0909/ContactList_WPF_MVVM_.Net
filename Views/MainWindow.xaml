@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Softing_AdressBuch_Khusainov.Views" xmlns:viewmodels="clr-namespace:Softing_AdressBuch_Khusainov.ViewModels"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="450" Width="800"
+        PreviewMouseDown="OnPreviewMouseDown">
 
     <Window.DataContext>
         <viewmodels:ListViewModel/>
@@ -24,12 +25,24 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBox Text="{Binding SearchText, Mode=TwoWay}"/>
+            <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=150}"/>
             <Button Content="Удалить выбранный"
             Command="{Binding DeleteCommand}"
             />
             <Button Content="Добавить"
             Command="{Binding CreateCommand}"
+            />
+            <Button Content="Удалить Все"
+                Command="{Binding DeleteAllCommand}"
+            />
+            <Button Content="Сохранить Все"
+            Command="{Binding SaveCommand}"
+            />
+            <Button Content="Загрузить с файла"
+            Command="{Binding LoadCommand}"
+            />
+            <Button Content="Сменить сортировку"
+            Command="{Binding SortCommand}"
             />
         </StackPanel>
 
@@ -42,14 +55,14 @@
                     <GridViewColumn Header="Name">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Name, Mode=TwoWay}" />
+                                <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="Family">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding FamilyName, Mode=TwoWay}" />
+                                <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
@@ -60,14 +73,22 @@
 
 
         <ContentControl Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Content="{Binding SelectedContact}">
-            <ContentControl.ContentTemplate>
-                <DataTemplate>
+            <ContentControl.Resources>
+                <DataTemplate DataType="{x:Type viewmodels:ContactViewModel}">
                     <StackPanel>
-                        <TextBox Text="{Binding Name, Mode=TwoWay}" />
-                        <TextBox Text="{Binding FamilyName, Mode=TwoWay}" />
+                        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
+                        <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                     </StackPanel>
                 </DataTemplate>
-            </ContentControl.ContentTemplate>
+
+                <DataTemplate x:Key="Null">
+                    <Border Focusable="True"
+    Background="Transparent">
+                        <TextBlock Text="Нет выбранного элемента"
+           Foreground="Red"/>
+                    </Border>
+                </DataTemplate>
+            </ContentControl.Resources>
         </ContentControl>
     </Grid>
 </Window>

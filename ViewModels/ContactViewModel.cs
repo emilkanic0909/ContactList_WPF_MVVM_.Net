@@ -11,13 +11,16 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
     internal class ContactViewModel : BaseViewModel
     {
 
-        private readonly Contact _contact;
+        public readonly Contact _contact;
+
+        public static event EventHandler SomeUpdate;
 
         public string Name { 
             get => _contact.Name;    
             set {  
                 _contact.Name = value;
                 OnPropertyChanged();
+                SomeUpdate.Invoke(this, EventArgs.Empty);
             } 
         }
 
@@ -27,6 +30,7 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             set {
                 _contact.FamilyName = value; 
                 OnPropertyChanged();
+                SomeUpdate.Invoke(this, EventArgs.Empty);
             }
         }
 
