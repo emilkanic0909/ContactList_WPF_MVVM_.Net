@@ -14,25 +14,38 @@ namespace Softing_AdressBuch_Khusainov.Services.Storages
     {
         IEnumerable<T> IDataStorageService<T>.Load(string path)
         {
-            if (!File.Exists(path)) return [];
-            string json = File.ReadAllText(path);
-            var options = new JsonSerializerOptions
+            try
             {
-                PropertyNameCaseInsensitive = true,
-            };
-            var result = JsonSerializer.Deserialize<IEnumerable<T>>(json, options);
-            return result ?? Enumerable.Empty<T>();
+                if (!File.Exists(path)) return Enumerable.Empty<T>();
+                string json = File.ReadAllText(path);
+                var options = new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true,
+                };
+                var result = JsonSerializer.Deserialize<IEnumerable<T>>(json, options);
+                return result ?? Enumerable.Empty<T>();
+            }
+            catch (Exception ex) {
+                return Enumerable.Empty<T>();
+            }
         }
 
         bool IDataStorageService<T>.Save(IEnumerable<T> collection, string path)
         {
-           var options = new JsonSerializerOptions{
-               WriteIndented = true,
-               PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-            };
-            var json = JsonSerializer.Serialize(collection, options);
-            //try?
-            File.WriteAllText(path, json);
+            try
+            {
+                var options = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                };
+                var json = JsonSerializer.Serialize(collection, options);
+
+                File.WriteAllText(path, json);
+            }
+            catch (Exception ex) {
+                return false;
+            }
             return true;
         }
     }

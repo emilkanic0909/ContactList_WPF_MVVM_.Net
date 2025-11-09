@@ -1,4 +1,8 @@
-﻿using Softing_AdressBuch_Khusainov.ViewModels;
+﻿using Softing_AdressBuch_Khusainov.Models;
+using Softing_AdressBuch_Khusainov.Services.Dialogs;
+using Softing_AdressBuch_Khusainov.Services.Facade;
+using Softing_AdressBuch_Khusainov.Services.Storages;
+using Softing_AdressBuch_Khusainov.ViewModels;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -20,6 +24,12 @@ namespace Softing_AdressBuch_Khusainov.Views
         public MainWindow()
         {
             InitializeComponent();
+
+            var facade = new JSONFileHandlerFacade<Contact>(
+            new StandardFileDialogService(),
+            new JSONFileStorageService<Contact>()
+            );
+            DataContext = new ListViewModel(facade);
         }
 
         private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)

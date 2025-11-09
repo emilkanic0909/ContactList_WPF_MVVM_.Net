@@ -9,9 +9,9 @@
         Title="MainWindow" Height="450" Width="800"
         PreviewMouseDown="OnPreviewMouseDown">
 
-    <Window.DataContext>
+    <!--<Window.DataContext>
         <viewmodels:ListViewModel/>
-    </Window.DataContext>
+    </Window.DataContext>-->
 
     <Window.Resources>
         <converters:BoolToSortDirectionConverter x:Key="BoolToSortDirectionConverter"/>
@@ -83,13 +83,14 @@
                     <StackPanel>
                         <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                         <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
+                        <TextBox Text="{Binding Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                     </StackPanel>
                 </DataTemplate>
 
                 <DataTemplate x:Key="Null">
                     <Border Focusable="True"
     Background="Transparent">
-                        <TextBlock Text="Нет выбранного элемента"
+                        <TextBlock Text="No Selected Element"
            Foreground="Red"/>
                     </Border>
                 </DataTemplate>

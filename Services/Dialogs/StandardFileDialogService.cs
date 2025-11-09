@@ -10,9 +10,6 @@ namespace Softing_AdressBuch_Khusainov.Services.Dialogs
     class StandardFileDialogService : IFileDialogService
     {
         public string Filter => "json";
-
-        
-
         public string OpenFile()
         {
             var dialog = new OpenFileDialog { 

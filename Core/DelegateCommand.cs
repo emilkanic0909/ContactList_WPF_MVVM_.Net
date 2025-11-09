@@ -20,19 +20,13 @@ namespace Softing_AdressBuch_Khusainov.Core
             this._canExecute = canExecute;
         }
 
-        public event EventHandler? CanExecuteChanged
+        public DelegateCommand(Action<object?> execute)
         {
-            add
-            {
-                Console.WriteLine("ICommand test add subbscription");
-                CommandManager.RequerySuggested += value;
-            }
-
-            remove
-            {
-                CommandManager.RequerySuggested -= value;
-            }
+            this._execute = execute;
+            this._canExecute = _ => true;
         }
+
+        public event EventHandler? CanExecuteChanged;
 
         public bool CanExecute(object? parameter)
         {
@@ -42,6 +36,10 @@ namespace Softing_AdressBuch_Khusainov.Core
         public void Execute(object? parameter)
         {
             this._execute(parameter);
+        }
+
+        public void RaiseCanExecuteChanged() { 
+            CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 }

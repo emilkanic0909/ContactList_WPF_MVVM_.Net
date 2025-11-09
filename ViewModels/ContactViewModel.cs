@@ -13,14 +13,14 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 
         public readonly Contact _contact;
 
-        public static event EventHandler SomeUpdate;
+        public static event EventHandler? OnUpdate;
 
         public string Name { 
             get => _contact.Name;    
             set {  
                 _contact.Name = value;
                 OnPropertyChanged();
-                SomeUpdate.Invoke(this, EventArgs.Empty);
+                OnUpdate?.Invoke(this, EventArgs.Empty);
             } 
         }
 
@@ -30,7 +30,17 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             set {
                 _contact.FamilyName = value; 
                 OnPropertyChanged();
-                SomeUpdate.Invoke(this, EventArgs.Empty);
+                OnUpdate?.Invoke(this, EventArgs.Empty);
+            }
+        }
+        public string Address
+        {
+            get => _contact.Address;
+            set
+            {
+                _contact.Address = value;
+                OnPropertyChanged();
+                OnUpdate?.Invoke(this, EventArgs.Empty);
             }
         }
 

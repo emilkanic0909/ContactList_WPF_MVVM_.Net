@@ -19,6 +19,7 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 {
     internal class ListViewModel : BaseViewModel, INotifyCollectionChanged
     {
+        private bool _isAscending = true;
         private ContactViewModel? _selectedContact;
         private string _searchText = "";
         public DelegateCommand DeleteCommand { get; }
@@ -37,6 +38,7 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             set
             {
                 SetProperty(ref _selectedContact, value);
+                UpdateCommands();
             }
         }
 
@@ -50,7 +52,6 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             }
         }
 
-        private bool _isAscending = true;
         public bool IsAscending {
             get => _isAscending; 
             set
@@ -58,36 +59,40 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
                 SetProperty(ref _isAscending, value);
             } 
         }
-        
-        public ObservableCollection<ContactViewModel> Contacts { get; set; } = new ObservableCollection<ContactViewModel>()
-        {
-        new ContactViewModel(new Contact("ABCDEFGHI", "ACBDGEFH")), 
-        new ContactViewModel (new Contact("Emil", "KHusainov")),
-        new ContactViewModel (new Contact("Tung", "Tung")),
-        new ContactViewModel (new Contact("Ballerina", "Cappucina")),
-        new ContactViewModel (new Contact("Crocodilo", "Bombardilo"))
-        };
+
+        public ObservableCollection<ContactViewModel> Contacts { get; set; }
         public event NotifyCollectionChangedEventHandler? CollectionChanged;
         public ICollectionView ContactsView { get; }
-        public ListViewModel() {
-            DeleteCommand = new DelegateCommand(deletion,CanDelete);
-            DeleteAllCommand = new DelegateCommand(deleteAll, CanDeleteAll);
-            CreateCommand = new DelegateCommand(creation, CanAdd);
-            SaveCommand = new DelegateCommand(save, (object? x) => true);
-            LoadCommand = new DelegateCommand(load, CanLoad);
-            SortCommand = new DelegateCommand(sort, (object? x) => true);
+        public ListViewModel(JSONFileHandlerFacade<Contact> facade) {
+            DeleteCommand = new DelegateCommand(Delete, CanDelete);
+            DeleteAllCommand = new DelegateCommand(DeleteAll, CanDeleteAll);
+            CreateCommand = new DelegateCommand(Add);
+            SaveCommand = new DelegateCommand(Save, CanSave);
+            LoadCommand = new DelegateCommand(Load);
+            SortCommand = new DelegateCommand(Sort);
+
+            Contacts = new ObservableCollection<ContactViewModel>()
+            {
+            new ContactViewModel(new Contact("ABCDEFGHI", "ACBDGEFH")),
+            new ContactViewModel (new Contact("Emil", "KHusainov")),
+            new ContactViewModel (new Contact("Tung", "Tung")),
+            new ContactViewModel (new Contact("Ballerina", "Cappucina")),
+            new ContactViewModel (new Contact("Crocodilo", "Bombardilo"))
+            };
 
             ContactsView = CollectionViewSource.GetDefaultView(Contacts);
             ContactsView.Filter = Filter;
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
-            ContactViewModel.SomeUpdate += update;
+            
+            ContactViewModel.OnUpdate += Update;
          
-            _facade = new JSONFileHandlerFacade<Contact>(new StandardFileDialogService(), new JSONFileStorageService<Contact>());
+            _facade = facade;
         }
 
-        private void update(object? sender, EventArgs e)
+        private void Update(object? sender, EventArgs e)
         {
             ContactsView.Refresh();
+            UpdateCommands();
         }
 
         private bool Filter(object obj)
@@ -99,61 +104,70 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
                 || contact.FamilyName.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
         }
 
-        private void sort(object? parameter)
+        private void Sort(object? parameter)
         {
             IsAscending = !ContactsView.SortDescriptions.FirstOrDefault().Direction.Equals(ListSortDirection.Ascending);
             ContactsView.SortDescriptions.Clear();
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.Refresh();
         }
-        private void deleteAll(object? parameter)
+        private void DeleteAll(object? parameter)
         {
             Contacts.Clear();
+            UpdateCommands();
         }
-        private void deletion(object? parameter)
+        private void Delete(object? parameter)
         {
             if (SelectedContact != null)
             {
                 Contacts.Remove(SelectedContact);
                 SelectedContact = null;
             }
+            UpdateCommands();
         }
-        private void creation(object? parameter)
+        private void Add(object? parameter)
         {
             Contacts.Add(new ContactViewModel(new Contact()));
+            UpdateCommands();
         }
-        private void save(object? parameter)
+        private void Save(object? parameter)
         {
             bool result = _facade.Save(Contacts.Select(x=> x._contact).ToList());
-            if (result) Contacts.Clear();
+            if (result)
+            {
+                Contacts.Clear();
+            }
+            UpdateCommands();
         }
 
-        private void load(object? parameter)
+        private void Load(object? parameter)
         {
             IEnumerable<Contact> result= _facade.Load();
             foreach(Contact contact in result)
             {
                 Contacts.Add(new ContactViewModel(contact));
             }
+            UpdateCommands();
         }
         private bool CanDeleteAll(object? parameter)
         {
-            return true;
+            return Contacts.Any();
         }
         private bool CanDelete(object? parameter)
         {
-            return true;
+            return Contacts.Any() && SelectedContact != null;
         }
-        private bool CanAdd(object? parameter) {
-            return true;
-        }
+
         private bool CanSave(object? parameter)
         {
-            return true;
+            return Contacts.Any();
         }
-        private bool CanLoad(object? parameter)
+        
+        private void UpdateCommands()
         {
-            return true;
+            DeleteAllCommand.RaiseCanExecuteChanged();
+            DeleteCommand.RaiseCanExecuteChanged();
+            SaveCommand.RaiseCanExecuteChanged();
         }
     }
 }
