@@ -49,6 +49,16 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
                 ContactsView.Refresh();
             }
         }
+
+        private bool _isAscending = true;
+        public bool IsAscending {
+            get => _isAscending; 
+            set
+            {
+                SetProperty(ref _isAscending, value);
+            } 
+        }
+        
         public ObservableCollection<ContactViewModel> Contacts { get; set; } = new ObservableCollection<ContactViewModel>()
         {
         new ContactViewModel(new Contact("ABCDEFGHI", "ACBDGEFH")), 
@@ -69,8 +79,9 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 
             ContactsView = CollectionViewSource.GetDefaultView(Contacts);
             ContactsView.Filter = Filter;
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactViewModel.SomeUpdate += update;
-
+         
             _facade = new JSONFileHandlerFacade<Contact>(new StandardFileDialogService(), new JSONFileStorageService<Contact>());
         }
 
@@ -90,9 +101,9 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 
         private void sort(object? parameter)
         {
-            var curresntSortDirection = ContactsView.SortDescriptions.FirstOrDefault().Direction;
+            IsAscending = !ContactsView.SortDescriptions.FirstOrDefault().Direction.Equals(ListSortDirection.Ascending);
             ContactsView.SortDescriptions.Clear();
-            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), curresntSortDirection.Equals(ListSortDirection.Ascending) ? ListSortDirection.Descending : ListSortDirection.Ascending));
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.Refresh();
         }
         private void deleteAll(object? parameter)

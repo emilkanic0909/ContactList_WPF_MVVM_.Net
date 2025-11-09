@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Softing_AdressBuch_Khusainov.Views" xmlns:viewmodels="clr-namespace:Softing_AdressBuch_Khusainov.ViewModels"
+        xmlns:converters="clr-namespace:Softing_AdressBuch_Khusainov.Converters"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
         PreviewMouseDown="OnPreviewMouseDown">
@@ -12,6 +13,10 @@
         <viewmodels:ListViewModel/>
     </Window.DataContext>
 
+    <Window.Resources>
+        <converters:BoolToSortDirectionConverter x:Key="BoolToSortDirectionConverter"/>
+    </Window.Resources>
+    
     <Grid>
 
         <Grid.RowDefinitions>
@@ -26,22 +31,22 @@
 
         <StackPanel Grid.Row="0">
             <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=150}"/>
-            <Button Content="Удалить выбранный"
+            <Button Content="Adress Entfernen"
             Command="{Binding DeleteCommand}"
             />
-            <Button Content="Добавить"
+            <Button Content="Adress hinzufügen"
             Command="{Binding CreateCommand}"
             />
-            <Button Content="Удалить Все"
+            <Button Content="Alles Entfernen"
                 Command="{Binding DeleteAllCommand}"
             />
-            <Button Content="Сохранить Все"
+            <Button Content="Speichern"
             Command="{Binding SaveCommand}"
             />
-            <Button Content="Загрузить с файла"
+            <Button Content="Vom File laden"
             Command="{Binding LoadCommand}"
             />
-            <Button Content="Сменить сортировку"
+            <Button Content="{Binding IsAscending, Mode=OneWay, Converter={StaticResource BoolToSortDirectionConverter}}"
             Command="{Binding SortCommand}"
             />
         </StackPanel>
