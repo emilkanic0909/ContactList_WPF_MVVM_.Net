@@ -9,14 +9,18 @@ namespace Softing_AdressBuch_Khusainov.Services.Dialogs
 {
     class StandardFileDialogService : IFileDialogService
     {
-        public string Filter => "json";
         public string OpenFile()
         {
-            var dialog = new OpenFileDialog { 
-            Title = "open JSON",
-            DefaultExt = ".json",
-            CheckFileExists = true,
-            CheckPathExists = true};
+            var dialog = new OpenFileDialog
+            {
+                Title = "open JSON",
+                Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+                DefaultExt = ".json",
+                CheckFileExists = true,
+                CheckPathExists = true,
+                Multiselect = false,
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
+            };
             bool? result = dialog.ShowDialog();
             return result == true ? dialog.FileName : String.Empty;
         }
@@ -24,7 +28,13 @@ namespace Softing_AdressBuch_Khusainov.Services.Dialogs
         {
             var dialog = new SaveFileDialog {
                 Title = "save JSON",
-                DefaultExt = ".json"
+                Filter = "JSON files (*.json)|*.json|All files (*.*)|*.*",
+                DefaultExt = ".json",
+                AddExtension = true,
+                OverwritePrompt = true,
+                CheckPathExists = true,
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                FileName = "data.json"
             };
             bool? result = dialog.ShowDialog();
             return result == true ? dialog.FileName : String.Empty;

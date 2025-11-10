@@ -8,7 +8,6 @@ namespace Softing_AdressBuch_Khusainov.Services
 {
     interface IFileDialogService
     {
-        public string Filter {  get;  }
         public string OpenFile();
         public string SaveFile();
     }

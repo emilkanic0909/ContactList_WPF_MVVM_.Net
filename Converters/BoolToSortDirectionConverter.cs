@@ -12,7 +12,7 @@ namespace Softing_AdressBuch_Khusainov.Converters
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            bool isAscending = (bool)value;
+            bool isAscending = (bool) value;
             return isAscending ? "Sort Richtung A-Z" : "Sort Richtung Z-A";
         }
 

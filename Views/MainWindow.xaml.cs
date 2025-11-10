@@ -25,17 +25,12 @@ namespace Softing_AdressBuch_Khusainov.Views
         {
             InitializeComponent();
 
-            var facade = new JSONFileHandlerFacade<Contact>(
+            var saveLoadFacade = new JSONFileHandlerFacade<Contact>(
             new StandardFileDialogService(),
             new JSONFileStorageService<Contact>()
             );
-            DataContext = new ListViewModel(facade);
+            DataContext = new ListViewModel(saveLoadFacade);
         }
-
-        private void OnPreviewMouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.OriginalSource is not TextBox)
-                Keyboard.ClearFocus();
-        }
+       
     }
 }

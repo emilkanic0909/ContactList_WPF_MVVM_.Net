@@ -7,12 +7,16 @@
         xmlns:converters="clr-namespace:Softing_AdressBuch_Khusainov.Converters"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800"
-        PreviewMouseDown="OnPreviewMouseDown">
+        >
 
-    <!--<Window.DataContext>
+    <d:Window.DataContext>
         <viewmodels:ListViewModel/>
-    </Window.DataContext>-->
+    </d:Window.DataContext>
 
+    <Window.InputBindings>
+        <KeyBinding Key="Esc" Command="{Binding ResetSelectedCommand}"/>
+    </Window.InputBindings>
+    
     <Window.Resources>
         <converters:BoolToSortDirectionConverter x:Key="BoolToSortDirectionConverter"/>
     </Window.Resources>
@@ -54,7 +58,9 @@
         <ListView Grid.Row="1"
                   Grid.Column="0"
             ItemsSource="{Binding ContactsView}"
-                  SelectedItem="{Binding SelectedContact, Mode=TwoWay}">
+                  SelectedItem="{Binding SelectedContact, Mode=TwoWay}"
+                  SelectionMode="Single"
+                  >
             <ListView.View>
                 <GridView>
                     <GridViewColumn Header="Name">
@@ -80,21 +86,65 @@
         <ContentControl Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Content="{Binding SelectedContact}">
             <ContentControl.Resources>
                 <DataTemplate DataType="{x:Type viewmodels:ContactViewModel}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                            HorizontalScrollBarVisibility="Disabled"
+                            Margin="10">
                     <StackPanel>
-                        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
-                        <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
-                        <TextBox Text="{Binding Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
+                         <TextBlock>Name:</TextBlock>
+                        <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" 
+                                 FontSize="24" 
+                                 Padding="5"  
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 MinHeight="50"
+                                 Margin="10"/>
+                        <TextBlock>FamilyName:</TextBlock>
+                        <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}"
+                                 FontSize="24" 
+                                 Padding="5"  
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 MinHeight="50"
+                                 Margin="10"/>
+                        <TextBlock>Address:</TextBlock>
+                        <TextBox Text="{Binding Address, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" FontSize="24" 
+                                 Padding="5"  
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 MinHeight="50"
+                                 Margin="10"/>
                     </StackPanel>
-                </DataTemplate>
-
-                <DataTemplate x:Key="Null">
-                    <Border Focusable="True"
-    Background="Transparent">
-                        <TextBlock Text="No Selected Element"
-           Foreground="Red"/>
-                    </Border>
+                    </ScrollViewer>
                 </DataTemplate>
             </ContentControl.Resources>
+            
+            <ContentControl.Style>
+                <Style TargetType="ContentControl">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding SelectedContact}" Value="{x:Null}">
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <Border Focusable="True"
+                                        Background="Transparent"
+                                        Padding="20">
+                                            <TextBlock Text="Kein ausgewähltes Element"
+                                               Foreground="Red"
+                                               FontSize="16"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ContentControl.Style>
+
         </ContentControl>
     </Grid>
 </Window>
