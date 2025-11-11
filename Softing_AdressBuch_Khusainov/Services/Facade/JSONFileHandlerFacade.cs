@@ -20,7 +20,7 @@ namespace Softing_AdressBuch_Khusainov.Services.Facade
         public IEnumerable<T> Load()
         {
             string path = _fileDialogService.OpenFile();
-            if(!string.IsNullOrEmpty(path))return _storageService.Load(path);
+            if(!string.IsNullOrEmpty(path)) return _storageService.Load(path);
             return Enumerable.Empty<T>(); ;
         }
 

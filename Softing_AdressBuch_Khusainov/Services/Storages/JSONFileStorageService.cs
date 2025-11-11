@@ -12,17 +12,18 @@ namespace Softing_AdressBuch_Khusainov.Services.Storages
 {
     class JSONFileStorageService<T> : IDataStorageService<T>
     {
-        IEnumerable<T> IDataStorageService<T>.Load(string path)
+        public static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
+                {
+                    WriteIndented = true,
+                    PropertyNameCaseInsensitive = true,
+                };
+    IEnumerable<T> IDataStorageService<T>.Load(string path)
         {
             try
             {
                 if (!File.Exists(path)) return Enumerable.Empty<T>();
                 string json = File.ReadAllText(path);
-                var options = new JsonSerializerOptions
-                {
-                    PropertyNameCaseInsensitive = true,
-                };
-                var result = JsonSerializer.Deserialize<IEnumerable<T>>(json, options);
+                var result = JsonSerializer.Deserialize<IEnumerable<T>>(json, JsonOptions);
                 return result ?? Enumerable.Empty<T>();
             }
             catch (Exception ex) {
@@ -34,13 +35,7 @@ namespace Softing_AdressBuch_Khusainov.Services.Storages
         {
             try
             {
-                var options = new JsonSerializerOptions
-                {
-                    WriteIndented = true,
-                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-                };
-                var json = JsonSerializer.Serialize(collection, options);
-
+                var json = JsonSerializer.Serialize(collection, JsonOptions);
                 File.WriteAllText(path, json);
             }
             catch (Exception ex) {

@@ -19,7 +19,7 @@ using System.Windows.Threading;
 
 namespace Softing_AdressBuch_Khusainov.ViewModels
 {
-    internal class ListViewModel : BaseViewModel, INotifyCollectionChanged
+    internal class ListViewModel : BaseViewModel
     {
         private bool _isAscending = true;
         private ContactViewModel? _selectedContact;
@@ -63,35 +63,8 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         }
 
         public ObservableCollection<ContactViewModel> Contacts { get; set; }
-        public event NotifyCollectionChangedEventHandler? CollectionChanged;
         public ICollectionView ContactsView { get; }
 
-        //Only for DesignMode!!!
-#pragma warning disable CS8618 // Ein Non-Nullable-Feld muss beim Beenden des Konstruktors einen Wert ungleich NULL enthalten. Fügen Sie ggf. den „erforderlichen“ Modifizierer hinzu, oder deklarieren Sie den Modifizierer als NULL-Werte zulassend.
-        public ListViewModel()
-#pragma warning restore CS8618 // Ein Non-Nullable-Feld muss beim Beenden des Konstruktors einen Wert ungleich NULL enthalten. Fügen Sie ggf. den „erforderlichen“ Modifizierer hinzu, oder deklarieren Sie den Modifizierer als NULL-Werte zulassend.
-        {
-            if (!(bool)DesignerProperties.IsInDesignModeProperty
-                .GetMetadata(typeof(DependencyObject))
-                .DefaultValue) throw new InvalidOperationException(); //If not in DesignMode
-            
-                Contacts = new ObservableCollection<ContactViewModel>()
-                    {
-                    new ContactViewModel(new Contact("ABCDEFGHI", "ACBDGEFH")),
-                    new ContactViewModel (new Contact("Emil", "KHusainov")),
-                    new ContactViewModel (new Contact("Tung", "Tung")),
-                    new ContactViewModel (new Contact("Ballerina", "Cappucina")),
-                    new ContactViewModel (new Contact("Crocodilo", "Bombardilo")),
-                    new ContactViewModel (new Contact(){Name = "ABC", FamilyName = "CDE", Address = "Address"})
-                    };
-
-                ContactsView = CollectionViewSource.GetDefaultView(Contacts);
-                ContactsView.Filter = Filter;
-                ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
-
-                if (Contacts.Any()) _selectedContact = Contacts.First(x=> x.Name=="ABC");
-            
-        }
         public ListViewModel(JSONFileHandlerFacade<Contact> saveLoadFacade) {
             DeleteCommand = new DelegateCommand(Delete, CanDelete);
             DeleteAllCommand = new DelegateCommand(DeleteAll, CanDeleteAll);
@@ -99,12 +72,13 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             SaveCommand = new DelegateCommand(Save, CanSave);
             LoadCommand = new DelegateCommand(Load);
             SortCommand = new DelegateCommand(Sort);
-            ResetSelectedCommand = new DelegateCommand(ResetSelected);
+            ResetSelectedCommand = new DelegateCommand(ResetSelected, CanReset);
 
             Contacts = new ObservableCollection<ContactViewModel>();
 
             ContactsView = CollectionViewSource.GetDefaultView(Contacts);
             ContactsView.Filter = Filter;
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.FamilyName), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             
             ContactViewModel.OnUpdate += Update;
@@ -135,6 +109,7 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         {
             IsAscending = !ContactsView.SortDescriptions.FirstOrDefault().Direction.Equals(ListSortDirection.Ascending);
             ContactsView.SortDescriptions.Clear();
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.FamilyName), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.Refresh();
         }
@@ -184,7 +159,10 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         {
             return Contacts.Any() && SelectedContact != null;
         }
-
+        private bool CanReset(object? parameter)
+        {
+            return SelectedContact != null;
+        }
         private bool CanSave(object? parameter)
         {
             return Contacts.Any();
@@ -195,6 +173,35 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             DeleteAllCommand.RaiseCanExecuteChanged();
             DeleteCommand.RaiseCanExecuteChanged();
             SaveCommand.RaiseCanExecuteChanged();
+        }
+
+
+        //Only for DesignMode!!!
+#pragma warning disable CS8618 // Ein Non-Nullable-Feld muss beim Beenden des Konstruktors einen Wert ungleich NULL enthalten. Fügen Sie ggf. den „erforderlichen“ Modifizierer hinzu, oder deklarieren Sie den Modifizierer als NULL-Werte zulassend.
+        public ListViewModel()
+#pragma warning restore CS8618 // Ein Non-Nullable-Feld muss beim Beenden des Konstruktors einen Wert ungleich NULL enthalten. Fügen Sie ggf. den „erforderlichen“ Modifizierer hinzu, oder deklarieren Sie den Modifizierer als NULL-Werte zulassend.
+        {
+            if (!(bool)DesignerProperties.IsInDesignModeProperty
+                .GetMetadata(typeof(DependencyObject))
+                .DefaultValue) throw new InvalidOperationException(); //If not in DesignMode
+
+            Contacts = new ObservableCollection<ContactViewModel>()
+                    {
+                    new ContactViewModel(new Contact("ABCDEFGHI", "ACBDGEFH")),
+                    new ContactViewModel (new Contact("Emil", "Khusainov")),
+                    new ContactViewModel (new Contact("Tung", "Tung")),
+                    new ContactViewModel (new Contact("Ballerina", "Cappucina")),
+                    new ContactViewModel (new Contact("Crocodilo", "Bombardilo")),
+                    new ContactViewModel (new Contact("Golubiro", "Schpioniro")),
+                    new ContactViewModel (new Contact(){Name = "ABC", FamilyName = "CDE", Address = "Address"})
+                    };
+
+            ContactsView = CollectionViewSource.GetDefaultView(Contacts);
+            ContactsView.Filter = Filter;
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
+
+            if (Contacts.Any()) _selectedContact = Contacts.First(x => x.Name == "ABC");
+
         }
     }
 }

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.12.35514.174
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Softing_AdressBuch_Khusainov", "Softing_AdressBuch_Khusainov.Tests\Softing_AdressBuch_Khusainov.csproj", "{A540DE11-E52F-452E-8206-6E1B13BD28C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Softing_AdressBuch_Khusainov", "Softing_AdressBuch_Khusainov\Softing_AdressBuch_Khusainov.csproj", "{A540DE11-E52F-452E-8206-6E1B13BD28C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Softing_AdressBuch_Khusainov.Tests", "Softing_AdressBuch_Khusainov.Tests\Softing_AdressBuch_Khusainov.Tests.csproj", "{691936BF-0C29-4CC0-81C1-9F994E941F24}"
 EndProject

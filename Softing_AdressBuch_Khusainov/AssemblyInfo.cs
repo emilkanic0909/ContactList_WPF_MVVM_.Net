@@ -10,3 +10,4 @@ using System.Windows;
                                                 // app, or any theme specific resource dictionaries)
 )]
 [assembly: InternalsVisibleTo("Softing_AdressBuch_Khusainov.Tests")]
+[assembly: InternalsVisibleTo("DynamicProxyGenAssembly2")]
