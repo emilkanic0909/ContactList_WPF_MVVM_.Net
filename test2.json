@@ -7,26 +7,26 @@
   {
     "Name": "Emil",
     "FamilyName": "Khusainov",
-    "Address": ""
+    "Address": "Apianstrasse"
   },
   {
     "Name": "Tung",
     "FamilyName": "Tung",
-    "Address": ""
+    "Address": "Strasse5"
   },
   {
     "Name": "Ballerina",
     "FamilyName": "Cappucina",
-    "Address": ""
+    "Address": "Strasse2"
   },
   {
     "Name": "Crocodilo",
     "FamilyName": "Bombardilo",
-    "Address": "wefwef"
+    "Address": "Strasse1"
   },
   {
     "Name": "Golubiro",
     "FamilyName": "Schpioniro",
-    "Address": ""
+    "Address": "Strasse4"
   }
 ]
