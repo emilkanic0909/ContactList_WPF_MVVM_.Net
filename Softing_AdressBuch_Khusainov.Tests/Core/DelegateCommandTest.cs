@@ -1,9 +1,4 @@
 ﻿using Softing_AdressBuch_Khusainov.Core;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace Softing_AdressBuch_Khusainov.Tests.Core
@@ -17,7 +12,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Core
             bool executed = false;
             ICommand delegateCommand = new DelegateCommand(x => executed = true, x => true);
             Assert.That(delegateCommand.CanExecute(null), Is.True);
-            if (delegateCommand.CanExecute(null)) 
+            if (delegateCommand.CanExecute(null))
                 delegateCommand.Execute(null);
 
             Assert.That(executed, Is.True);
@@ -29,9 +24,9 @@ namespace Softing_AdressBuch_Khusainov.Tests.Core
         {
             bool executed = false;
             ICommand delegateCommand = new DelegateCommand(x => executed = true, x => false);
-            if(delegateCommand.CanExecute(null))
+            if (delegateCommand.CanExecute(null))
                 delegateCommand.Execute(null);
-            
+
             Assert.That(executed, Is.False);
         }
 
@@ -41,7 +36,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Core
             bool executed = false;
             ICommand delegateCommand = new DelegateCommand(x => executed = true);
             Assert.That(delegateCommand.CanExecute(null), Is.True);
-            if (delegateCommand.CanExecute(null)) 
+            if (delegateCommand.CanExecute(null))
                 delegateCommand.Execute(null);
 
             Assert.That(executed, Is.True);
@@ -54,7 +49,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Core
             bool eventRaised = false;
             DelegateCommand delegateCommand = new DelegateCommand(x => executed = true);
 
-            delegateCommand.CanExecuteChanged += ((_,_) => eventRaised = true);
+            delegateCommand.CanExecuteChanged += ((_, _) => eventRaised = true);
             delegateCommand.RaiseCanExecuteChanged();
 
             Assert.That(delegateCommand.CanExecute(null), Is.True);

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
+﻿using System.Windows.Input;
 
 namespace Softing_AdressBuch_Khusainov.Core
 {
@@ -38,7 +33,8 @@ namespace Softing_AdressBuch_Khusainov.Core
             this._execute(parameter);
         }
 
-        public void RaiseCanExecuteChanged() { 
+        public void RaiseCanExecuteChanged()
+        {
             CanExecuteChanged?.Invoke(this, EventArgs.Empty);
         }
     }

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Softing_AdressBuch_Khusainov.Models
+﻿namespace Softing_AdressBuch_Khusainov.Models
 {
     internal class Contact
     {

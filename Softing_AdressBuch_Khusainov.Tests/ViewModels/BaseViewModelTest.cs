@@ -1,10 +1,5 @@
 ﻿using NUnit.Framework.Internal;
 using Softing_AdressBuch_Khusainov.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
 {
@@ -13,12 +8,12 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
         private class TestViewModel : BaseViewModel
         {
             private string _test = "";
-            public bool? SetPropertyReturned = null; 
+            public bool? SetPropertyReturned = null;
             public string Test
             {
                 get => _test;
                 set => SetPropertyReturned = SetProperty(ref _test, value);
-            }     
+            }
         }
 
         [Test]

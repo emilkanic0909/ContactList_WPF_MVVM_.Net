@@ -6,8 +6,7 @@
         xmlns:local="clr-namespace:Softing_AdressBuch_Khusainov.Views" xmlns:viewmodels="clr-namespace:Softing_AdressBuch_Khusainov.ViewModels"
         xmlns:converters="clr-namespace:Softing_AdressBuch_Khusainov.Converters"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800"
-        >
+        Title="MainWindow" Height="450" Width="800">
 
     <d:Window.DataContext>
         <viewmodels:ListViewModel/>
@@ -63,14 +62,14 @@
                   >
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Name">
+                    <GridViewColumn Header="Name" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Family">
+                    <GridViewColumn Header="Family" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />

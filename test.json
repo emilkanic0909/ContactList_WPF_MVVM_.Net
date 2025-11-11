@@ -1,27 +1,27 @@
 [
   {
-    "name": "ABCDEFGHI",
-    "familyName": "ACBDGEFH",
-    "address": ""
+    "Name": "TestName1",
+    "FamilyName": "TestFamily1",
+    "Address": "TestAdress1"
   },
   {
-    "name": "Emil",
-    "familyName": "KHusainov",
-    "address": ""
+    "Name": "TestName2",
+    "FamilyName": "TestFamily2",
+    "Address": ""
   },
   {
-    "name": "Tung",
-    "familyName": "Tung",
-    "address": "adfasdasdasdas"
+    "Name": "TestName3",
+    "FamilyName": "",
+    "Address": "TestAddress3"
   },
   {
-    "name": "Ballerina",
-    "familyName": "Cappucina",
-    "address": ""
+    "Name": "",
+    "FamilyName": "TestFamily4",
+    "Address": "TestAddress4"
   },
   {
-    "name": "Crocodilo",
-    "familyName": "Bombardilo",
-    "address": ""
+    "Name": "",
+    "FamilyName": "",
+    "Address": ""
   }
 ]

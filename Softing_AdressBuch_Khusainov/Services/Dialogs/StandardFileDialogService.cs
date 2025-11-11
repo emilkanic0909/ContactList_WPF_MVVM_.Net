@@ -1,10 +1,5 @@
-﻿using Microsoft.Win32;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.IO;
+using Microsoft.Win32;
 
 namespace Softing_AdressBuch_Khusainov.Services.Dialogs
 {
@@ -29,7 +24,8 @@ namespace Softing_AdressBuch_Khusainov.Services.Dialogs
         }
         public string SaveFile()
         {
-            var dialog = new SaveFileDialog {
+            var dialog = new SaveFileDialog
+            {
                 Title = "save JSON",
                 Filter = "JSON files (*.json)|*.json",
                 DefaultExt = ".json",

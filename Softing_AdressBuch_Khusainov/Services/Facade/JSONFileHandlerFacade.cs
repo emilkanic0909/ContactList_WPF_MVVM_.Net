@@ -1,9 +1,4 @@
 ﻿using Softing_AdressBuch_Khusainov.Services.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Softing_AdressBuch_Khusainov.Services.Facade
 {
@@ -12,15 +7,16 @@ namespace Softing_AdressBuch_Khusainov.Services.Facade
         private readonly IFileDialogService _fileDialogService;
         private readonly IDataStorageService<T> _storageService;
 
-        public JSONFileHandlerFacade(IFileDialogService fileDialogService, IDataStorageService<T> storageService){
+        public JSONFileHandlerFacade(IFileDialogService fileDialogService, IDataStorageService<T> storageService)
+        {
             this._fileDialogService = fileDialogService;
-            this._storageService = storageService;    
+            this._storageService = storageService;
         }
 
         public IEnumerable<T> Load()
         {
             string path = _fileDialogService.OpenFile();
-            if(!string.IsNullOrEmpty(path)) return _storageService.Load(path);
+            if (!string.IsNullOrEmpty(path)) return _storageService.Load(path);
             return Enumerable.Empty<T>(); ;
         }
 

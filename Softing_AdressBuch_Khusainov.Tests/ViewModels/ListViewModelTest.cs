@@ -1,15 +1,8 @@
-﻿using Moq;
-using Softing_AdressBuch_Khusainov.Models;
+﻿using Softing_AdressBuch_Khusainov.Models;
 using Softing_AdressBuch_Khusainov.Services.Dialogs;
 using Softing_AdressBuch_Khusainov.Services.Facade;
 using Softing_AdressBuch_Khusainov.Services.Storages;
 using Softing_AdressBuch_Khusainov.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Documents;
 
 namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
 {
@@ -33,7 +26,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             ListViewModel viewModel = new ListViewModel(saveLoadFacade);
             viewModel.Contacts.CollectionChanged += (_, _) => collectionChanged = true;
 
-            Assert.That(viewModel.Contacts.Count, Is.EqualTo(0));
+            Assert.That(viewModel.Contacts, Has.Count.EqualTo(0));
 
             viewModel.Contacts.Add(new ContactViewModel(new Contact("B", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "BB")));
@@ -49,7 +42,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             Assert.That(sorted[2].FamilyName == "CC" && sorted[2].Name == "B", Is.True);
             Assert.That(sorted[3].FamilyName == "CC" && sorted[3].Name == "C", Is.True);
 
-            if(viewModel.SortCommand.CanExecute(null)) viewModel.SortCommand.Execute(null);
+            if (viewModel.SortCommand.CanExecute(null)) viewModel.SortCommand.Execute(null);
             Assert.That(viewModel.IsAscending, Is.False);
             sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[3].FamilyName == "BB" && sorted[3].Name == "A", Is.True);
@@ -81,7 +74,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             bool collectionChanged = false;
             ListViewModel viewModel = new ListViewModel(saveLoadFacade);
 
-            Assert.That(viewModel.Contacts.Count, Is.EqualTo(0));
+            Assert.That(viewModel.Contacts, Has.Count.EqualTo(0));
 
             viewModel.Contacts.Add(new ContactViewModel(new Contact("B", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "BB")));
@@ -94,7 +87,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             Assert.That(sorted[1].FamilyName == "CC" && sorted[1].Name == "A", Is.True);
             Assert.That(sorted[2].FamilyName == "CC" && sorted[2].Name == "B", Is.True);
             Assert.That(sorted[3].FamilyName == "CC" && sorted[3].Name == "C", Is.True);
-            
+
             viewModel.Contacts.CollectionChanged += (_, _) => collectionChanged = true;
 
             viewModel.SearchText = "B";
@@ -115,14 +108,14 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             bool collectionChanged = false;
             ListViewModel viewModel = new ListViewModel(saveLoadFacade);
 
-            Assert.That(viewModel.Contacts.Count, Is.EqualTo(0));
+            Assert.That(viewModel.Contacts, Has.Count.EqualTo(0));
             Assert.That(viewModel.DeleteCommand.CanExecute(null), Is.False);
 
             viewModel.Contacts.Add(new ContactViewModel(new Contact("B", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "BB")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("C", "CC")));
-            
+
             List<ContactViewModel> sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[0].FamilyName == "BB" && sorted[0].Name == "A", Is.True);
             Assert.That(sorted[1].FamilyName == "CC" && sorted[1].Name == "A", Is.True);
@@ -137,7 +130,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
 
             //Delete some
             viewModel.SelectedContact = sorted[1];
-            if (viewModel.DeleteCommand.CanExecute(null))viewModel.DeleteCommand.Execute(null);
+            if (viewModel.DeleteCommand.CanExecute(null)) viewModel.DeleteCommand.Execute(null);
 
             sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[0].FamilyName == "BB" && sorted[0].Name == "A", Is.True);
@@ -156,14 +149,14 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             bool collectionChanged = false;
             ListViewModel viewModel = new ListViewModel(saveLoadFacade);
 
-            Assert.That(viewModel.Contacts.Count, Is.EqualTo(0));
+            Assert.That(viewModel.Contacts, Has.Count.EqualTo(0));
             Assert.That(viewModel.DeleteAllCommand.CanExecute(null), Is.False);
 
             viewModel.Contacts.Add(new ContactViewModel(new Contact("B", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "BB")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("A", "CC")));
             viewModel.Contacts.Add(new ContactViewModel(new Contact("C", "CC")));
-            
+
             List<ContactViewModel> sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[0].FamilyName == "BB" && sorted[0].Name == "A", Is.True);
             Assert.That(sorted[1].FamilyName == "CC" && sorted[1].Name == "A", Is.True);
@@ -175,7 +168,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             if (viewModel.DeleteAllCommand.CanExecute(null)) viewModel.DeleteAllCommand.Execute(null);
 
             sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
-            Assert.That(sorted.Count, Is.EqualTo(0));
+            Assert.That(sorted, Has.Count.EqualTo(0));
             Assert.That(collectionChanged, Is.True);
         }
 
@@ -189,20 +182,20 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
             bool collectionChanged = false;
             ListViewModel viewModel = new ListViewModel(saveLoadFacade);
 
-            Assert.That(viewModel.Contacts.Count, Is.EqualTo(0));
+            Assert.That(viewModel.Contacts, Has.Count.EqualTo(0));
             Assert.That(viewModel.CreateCommand.CanExecute(null), Is.True);
 
             viewModel.Contacts.Add(new ContactViewModel(new Contact("B", "CC")));
-            
+
             List<ContactViewModel> sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[0].FamilyName == "CC" && sorted[0].Name == "B", Is.True);
-            
+
             viewModel.Contacts.CollectionChanged += (_, _) => collectionChanged = true;
 
             if (viewModel.CreateCommand.CanExecute(null)) viewModel.CreateCommand.Execute(null);
 
             sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
-            Assert.That(sorted.Count, Is.EqualTo(2));
+            Assert.That(sorted, Has.Count.EqualTo(2));
             Assert.That(sorted[0].FamilyName == "" && sorted[0].Name == "", Is.True);
             Assert.That(sorted[1].FamilyName == "CC" && sorted[1].Name == "B", Is.True);
             Assert.That(collectionChanged, Is.True);
@@ -226,12 +219,12 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
 
             List<ContactViewModel> sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
             Assert.That(sorted[0].FamilyName == "CC" && sorted[0].Name == "B", Is.True);
-            
+
             viewModel.SelectedContact = sorted[0];
             if (viewModel.ResetSelectedCommand.CanExecute(null)) viewModel.ResetSelectedCommand.Execute(null);
 
             sorted = viewModel.ContactsView.Cast<ContactViewModel>().ToList();
-            Assert.That(sorted.Count, Is.EqualTo(1));
+            Assert.That(sorted, Has.Count.EqualTo(1));
             Assert.That(sorted[0].FamilyName == "CC" && sorted[0].Name == "B", Is.True);
             Assert.That(collectionChanged, Is.False);
             Assert.That(viewModel.SelectedContact, Is.Null);
@@ -240,8 +233,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.ViewModels
         [Test]
         public void Test_SaveLoad()
         {
-            // implement Later (need to create Facade interface)
-            Assert.That(true, Is.True);
+            // implement Later (need to create complexer Facade interface)            
         }
 
     }

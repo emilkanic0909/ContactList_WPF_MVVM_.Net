@@ -4,12 +4,7 @@ using Softing_AdressBuch_Khusainov.Services;
 using Softing_AdressBuch_Khusainov.Services.Facade;
 using Softing_AdressBuch_Khusainov.Services.Interfaces;
 using Softing_AdressBuch_Khusainov.Services.Storages;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 {
@@ -47,14 +42,14 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 
             string returnJson = "TestReturn.json";
             _fileDiagService.Setup(x => x.OpenFile()).Returns(returnJson);
-            _storageService.Setup(x => x.Load(It.IsAny<string>())).Returns(new [] {new Contact("ABC", "CDE"), new Contact()});
+            _storageService.Setup(x => x.Load(It.IsAny<string>())).Returns(new[] { new Contact("ABC", "CDE"), new Contact() });
 
             var facade = new JSONFileHandlerFacade<Contact>(_fileDiagService.Object, _storageService.Object);
 
             var result = facade.Load();
 
             Assert.That(result.Count(), Is.EqualTo(2));
-            Assert.That(result.Any( x=> x.Name == "ABC" && x.FamilyName == "CDE" && x.Address==""), Is.True);
+            Assert.That(result.Any(x => x.Name == "ABC" && x.FamilyName == "CDE" && x.Address == ""), Is.True);
             Assert.That(result.Any(x => x.Name == "" && x.FamilyName == "" && x.Address == ""), Is.True);
             _fileDiagService.Verify(x => x.OpenFile(), Times.Once);
             _storageService.Verify(x => x.Load(It.Is<string>(str => str == returnJson)), Times.Once);
@@ -76,7 +71,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 
             var result = facade.Load();
 
-            Assert.That(result, Is.Empty); 
+            Assert.That(result, Is.Empty);
             _fileDiagService.Verify(x => x.OpenFile(), Times.Once);
             _storageService.Verify(x => x.Load(It.Is<string>(str => str == returnJson)), Times.Once);
             _fileDiagService.VerifyNoOtherCalls();
@@ -137,8 +132,8 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 
             var facade = new JSONFileHandlerFacade<Contact>(_fileDiagService.Object, _storageService.Object);
 
-            Contact contact = new Contact("A","B");
-            var result = facade.Save(new []{ contact});
+            Contact contact = new Contact("A", "B");
+            var result = facade.Save(new[] { contact });
 
             Assert.That(result, Is.True);
             _fileDiagService.Verify(x => x.SaveFile(), Times.Once);
@@ -203,7 +198,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
             File.WriteAllText(_tempFilePath, JsonSerializer.Serialize(new List<Contact>()));
 
             _fileDiagService.Setup(x => x.OpenFile()).Returns(_tempFilePath);
-            
+
             var facade = new JSONFileHandlerFacade<Contact>(_fileDiagService.Object, _storageService);
 
             var result = facade.Load();
@@ -243,7 +238,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
             IDataStorageService<Contact> _storageService = new JSONFileStorageService<Contact>();
 
             _tempFilePath = Path.GetTempFileName();
-            File.WriteAllText(_tempFilePath, JsonSerializer.Serialize(new List<string>() { "edcvd","asdasd","sdas" }));
+            File.WriteAllText(_tempFilePath, JsonSerializer.Serialize(new List<string>() { "edcvd", "asdasd", "sdas" }));
 
             _fileDiagService.Setup(x => x.OpenFile()).Returns(_tempFilePath);
 
@@ -264,7 +259,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 
             _tempFilePath = Path.GetTempFileName();
             _fileDiagService.Setup(x => x.SaveFile()).Returns(_tempFilePath);
-            
+
             var facade = new JSONFileHandlerFacade<Contact>(_fileDiagService.Object, _storageService);
 
             var result = facade.Save([]);
@@ -286,7 +281,7 @@ namespace Softing_AdressBuch_Khusainov.Tests.Services.Facade
 
             var facade = new JSONFileHandlerFacade<Contact>(_fileDiagService.Object, _storageService);
 
-            Contact contact = new Contact("A", "B") {Address="C" };
+            Contact contact = new Contact("A", "B") { Address = "C" };
             Contact contact2 = new Contact("A2", "B2");
             var result = facade.Save(new[] { contact, contact2 });
 

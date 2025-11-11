@@ -1,29 +1,22 @@
-﻿using Softing_AdressBuch_Khusainov.Core;
-using Softing_AdressBuch_Khusainov.Models;
-using Softing_AdressBuch_Khusainov.Services.Dialogs;
-using Softing_AdressBuch_Khusainov.Services.Facade;
-using Softing_AdressBuch_Khusainov.Services.Storages;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Collections.Specialized;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Threading;
+using Softing_AdressBuch_Khusainov.Core;
+using Softing_AdressBuch_Khusainov.Models;
+using Softing_AdressBuch_Khusainov.Services.Facade;
 
 namespace Softing_AdressBuch_Khusainov.ViewModels
 {
     internal class ListViewModel : BaseViewModel
     {
+        #region Private
         private bool _isAscending = true;
         private ContactViewModel? _selectedContact;
         private string _searchText = "";
+        #endregion
+
+        #region Public
         public DelegateCommand DeleteCommand { get; }
         public DelegateCommand DeleteAllCommand { get; }
         public DelegateCommand CreateCommand { get; }
@@ -31,8 +24,6 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         public DelegateCommand LoadCommand { get; }
         public DelegateCommand SortCommand { get; }
         public DelegateCommand ResetSelectedCommand { get; }
-
-        public JSONFileHandlerFacade<Contact> _saveLoadFacade;
 
         public ContactViewModel? SelectedContact
         {
@@ -43,7 +34,6 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
                 UpdateCommands();
             }
         }
-
         public string SearchText
         {
             get => _searchText;
@@ -53,19 +43,22 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
                 ContactsView.Refresh();
             }
         }
-
-        public bool IsAscending {
-            get => _isAscending; 
+        public bool IsAscending
+        {
+            get => _isAscending;
             set
             {
                 SetProperty(ref _isAscending, value);
-            } 
+            }
         }
-
+        public JSONFileHandlerFacade<Contact> _saveLoadFacade;
         public ObservableCollection<ContactViewModel> Contacts { get; set; }
         public ICollectionView ContactsView { get; }
+        #endregion
 
-        public ListViewModel(JSONFileHandlerFacade<Contact> saveLoadFacade) {
+        #region Constructor
+        public ListViewModel(JSONFileHandlerFacade<Contact> saveLoadFacade)
+        {
             DeleteCommand = new DelegateCommand(Delete, CanDelete);
             DeleteAllCommand = new DelegateCommand(DeleteAll, CanDeleteAll);
             CreateCommand = new DelegateCommand(Add);
@@ -80,12 +73,30 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             ContactsView.Filter = Filter;
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.FamilyName), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
             ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
-            
+
             ContactViewModel.OnUpdate += Update;
 
             _saveLoadFacade = saveLoadFacade;
         }
+        #endregion
 
+        private bool Filter(object obj)
+        {
+            if (obj is not ContactViewModel contact) return false;
+            if (String.IsNullOrEmpty(SearchText)) return true;
+
+            return contact.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase)
+                || contact.FamilyName.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private void Sort(object? parameter)
+        {
+            IsAscending = !IsAscending;
+            ContactsView.SortDescriptions.Clear();
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.FamilyName), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
+            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
+            ContactsView.Refresh();
+        }
         private void ResetSelected(object? parameter)
         {
             SelectedContact = null;
@@ -96,23 +107,6 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
             UpdateCommands();
         }
 
-        private bool Filter(object obj)
-        {
-            if (obj is not ContactViewModel contact) return false;
-            if (String.IsNullOrEmpty(SearchText)) return true;
-
-            return contact.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) 
-                || contact.FamilyName.Contains(SearchText, StringComparison.OrdinalIgnoreCase);
-        }
-
-        private void Sort(object? parameter)
-        {
-            IsAscending = !ContactsView.SortDescriptions.FirstOrDefault().Direction.Equals(ListSortDirection.Ascending);
-            ContactsView.SortDescriptions.Clear();
-            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.FamilyName), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
-            ContactsView.SortDescriptions.Add(new SortDescription(nameof(Contact.Name), IsAscending ? ListSortDirection.Ascending : ListSortDirection.Descending));
-            ContactsView.Refresh();
-        }
         private void DeleteAll(object? parameter)
         {
             Contacts.Clear();
@@ -134,7 +128,7 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         }
         private void Save(object? parameter)
         {
-            bool result = _saveLoadFacade.Save(Contacts.Select(x=> x._contact).ToList());
+            bool result = _saveLoadFacade.Save(Contacts.Select(x => x._contact).ToList());
             if (result)
             {
                 Contacts.Clear();
@@ -144,8 +138,8 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
 
         private void Load(object? parameter)
         {
-            IEnumerable<Contact> result= _saveLoadFacade.Load();
-            foreach(Contact contact in result)
+            IEnumerable<Contact> result = _saveLoadFacade.Load();
+            foreach (Contact contact in result)
             {
                 Contacts.Add(new ContactViewModel(contact));
             }
@@ -167,14 +161,13 @@ namespace Softing_AdressBuch_Khusainov.ViewModels
         {
             return Contacts.Any();
         }
-        
+
         private void UpdateCommands()
         {
             DeleteAllCommand.RaiseCanExecuteChanged();
             DeleteCommand.RaiseCanExecuteChanged();
             SaveCommand.RaiseCanExecuteChanged();
         }
-
 
         //Only for DesignMode!!!
 #pragma warning disable CS8618 // Ein Non-Nullable-Feld muss beim Beenden des Konstruktors einen Wert ungleich NULL enthalten. Fügen Sie ggf. den „erforderlichen“ Modifizierer hinzu, oder deklarieren Sie den Modifizierer als NULL-Werte zulassend.
