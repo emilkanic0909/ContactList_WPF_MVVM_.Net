@@ -41,7 +41,7 @@
             Command="{Binding CreateCommand}"
             />
             <Button Content="Alles Entfernen"
-                Command="{Binding DeleteAllCommand}"
+            Command="{Binding DeleteAllCommand}"
             />
             <Button Content="Speichern"
             Command="{Binding SaveCommand}"
