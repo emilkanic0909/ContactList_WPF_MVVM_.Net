@@ -33,7 +33,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Row="0">
-            <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=150}"/>
+            <TextBox Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=150}" FontSize="24"/>
             <Button Content="Adress Entfernen"
             Command="{Binding DeleteCommand}"
             />
@@ -65,14 +65,20 @@
                     <GridViewColumn Header="Name" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
+                                <TextBox Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         MinWidth="75"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
                     <GridViewColumn Header="Family" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Delay=30}" />
+                                <TextBox Text="{Binding FamilyName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" 
+                                         AcceptsReturn="True"
+                                         TextWrapping="Wrap"
+                                         MinWidth="75"/>
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
